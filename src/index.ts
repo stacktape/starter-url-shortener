@@ -17,8 +17,8 @@ app.get('/', (c) => {
     endpoints: {
       'POST /shorten': 'Create a short URL (body: { "url": "https://..." })',
       'GET /links': 'List all shortened URLs',
-      'GET /:code': 'Redirect to the original URL'
-    }
+      'GET /:code': 'Redirect to the original URL',
+    },
   });
 });
 
@@ -33,7 +33,7 @@ app.post('/shorten', async (c) => {
     code,
     url: body.url,
     clicks: 0,
-    createdAt: new Date().toISOString()
+    createdAt: new Date().toISOString(),
   };
 
   await client.send(new PutCommand({ TableName: tableName, Item: item }));
@@ -58,8 +58,8 @@ app.get('/:code', async (c) => {
       TableName: tableName,
       Key: { code },
       UpdateExpression: 'SET clicks = clicks + :inc',
-      ExpressionAttributeValues: { ':inc': 1 }
-    })
+      ExpressionAttributeValues: { ':inc': 1 },
+    }),
   );
 
   return c.redirect(result.Item.url, 301);

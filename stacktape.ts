@@ -2,28 +2,28 @@ import {
   DynamoDbTable,
   HttpApiGateway,
   HttpApiIntegration,
+  JsBundleLambdaPackaging,
   LambdaFunction,
-  StacktapeLambdaBuildpackPackaging,
-  defineConfig
+  defineConfig,
 } from 'stacktape';
 
 export default defineConfig(() => {
   const apiGateway = new HttpApiGateway({
     cors: {
-      enabled: true
-    }
+      enabled: true,
+    },
   });
   const linksTable = new DynamoDbTable({
     primaryKey: {
       partitionKey: {
         name: 'code',
-        type: 'string'
-      }
-    }
+        type: 'string',
+      },
+    },
   });
   const api = new LambdaFunction({
-    packaging: new StacktapeLambdaBuildpackPackaging({
-      entryfilePath: './src/index.ts'
+    packaging: new JsBundleLambdaPackaging({
+      entryfilePath: './src/index.ts',
     }),
     memory: 512,
     connectTo: [linksTable],
@@ -31,17 +31,17 @@ export default defineConfig(() => {
       new HttpApiIntegration({
         httpApiGatewayName: 'apiGateway',
         path: '/',
-        method: '*'
+        method: '*',
       }),
       new HttpApiIntegration({
         httpApiGatewayName: 'apiGateway',
         path: '/{proxy+}',
-        method: '*'
-      })
-    ]
+        method: '*',
+      }),
+    ],
   });
 
   return {
-    resources: { apiGateway, linksTable, api }
+    resources: { apiGateway, linksTable, api },
   };
 });

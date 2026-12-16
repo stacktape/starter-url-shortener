@@ -13,6 +13,6 @@
     "hono": "^4.11.8"
   },
   "devDependencies": {
-    "stacktape": "^3.4.0"
+    "stacktape": "^4.0.0-0"
   }
 }
